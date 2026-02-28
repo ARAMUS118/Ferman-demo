@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferman Electrical Services | Silver Spring, MD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2f7ab4;
+    --blue-light: #4a9fd4;
+    --blue-pale: #eaf4fb;
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --bg: #f4f6f9;
+    --text: #1a1f2e;
+    --text-mid: #4a5568;
+    --text-light: #8a95a8;
+    --border: #dde3ec;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 32px rgba(0,0,0,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue);
+    color: #fff;
+    padding: 0.55rem 1.4rem;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--blue-light); }
+  @media (max-width: 500px) {
+    .nav-cta {
+      font-size: 0.72rem;
+      padding: 0.45rem 0.75rem;
+    }
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5vw 4rem;
+    gap: 4rem;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-stripe {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    background: var(--off-white);
+    z-index: 0;
+  }
+  .hero-bg-stripe::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--blue);
+    opacity: 0.2;
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-right { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--blue-pale);
+    border: 1px solid rgba(47,122,180,0.25);
+    border-radius: 20px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.5);} }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-headline em { color: var(--blue); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 2.2rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--blue); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+
+  .hero-contact-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    animation: fadeUp 0.7s 0.25s ease both;
+    flex-wrap: wrap;
+  }
+  .hero-phone {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--text); text-decoration: none;
+    font-size: 1.05rem; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .hero-phone:hover { color: var(--blue); }
+  .hero-phone-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-pale);
+    border: 1px solid rgba(47,122,180,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .hero-hours { font-size: 0.8rem; color: var(--text-light); }
+
+  /* FORM */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 2.2rem;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.3rem;
+  }
+  .form-sub { font-size: 0.82rem; color: var(--text-light); margin-bottom: 1.6rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+  .form-group label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-mid); font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.7rem 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-light); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47,122,180,0.1);
+    background: var(--white);
+  }
+  .form-group select { cursor: pointer; }
+  .form-group textarea { resize: none; }
+  .form-submit {
+    width: 100%; background: var(--blue); color: #fff;
+    border: none; padding: 0.9rem;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
+    border-radius: 4px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--blue-light); }
+  .form-privacy { font-size: 0.7rem; color: var(--text-light); text-align: center; margin-top: 0.7rem; }
+  .form-success { display: none; text-align: center; padding: 2rem 1rem; }
+  .form-success .big-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .form-success h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .form-success p { color: var(--text-mid); font-size: 0.9rem; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SHARED */
+  section { padding: 5.5rem 5vw; }
+  .section-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); font-weight: 700; margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 0.9rem; }
+  .section-desc { font-size: 0.97rem; color: var(--text-mid); line-height: 1.75; max-width: 520px; }
+
+  /* SERVICES */
+  #services { background: var(--off-white); }
+  .services-top { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--white); padding: 2rem 1.8rem;
+    border-left: 3px solid transparent;
+    transition: border-left-color 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { border-left-color: var(--blue); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+  .service-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* WHY US */
+  #why-us { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .review-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-left: 3px solid var(--blue); border-radius: 6px;
+    padding: 1.5rem 1.6rem; margin-bottom: 1.2rem;
+    box-shadow: var(--shadow); transition: box-shadow 0.2s;
+  }
+  .review-card:hover { box-shadow: var(--shadow-md); }
+  .review-stars { color: #f4a520; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .review-text { font-size: 0.88rem; line-height: 1.7; color: var(--text-mid); font-style: italic; margin-bottom: 0.7rem; }
+  .review-author { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); }
+
+  .why-features { list-style: none; margin-top: 2rem; }
+  .why-feature { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .why-feature:last-child { border-bottom: none; }
+  .feature-check {
+    width: 22px; height: 22px; min-width: 22px;
+    background: var(--blue-pale); border: 1.5px solid var(--blue);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 800; color: var(--blue); margin-top: 1px;
+  }
+  .feature-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.15rem; color: var(--text); }
+  .feature-sub { font-size: 0.8rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* GALLERY CAROUSEL */
+  #gallery { background: var(--off-white); }
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+  .gallery-header .section-desc { margin: 0 auto; }
+
+  .carousel-outer { position: relative; }
+  .carousel-wrap {
+    position: relative; overflow: hidden;
+    border-radius: 8px; border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.4,0,0.2,1); will-change: transform; }
+  .carousel-slide {
+    min-width: 100%; height: 460px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; flex-shrink: 0;
+    background: var(--bg);
+  }
+  .carousel-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+  .slide-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #edf3f8 0%, #dae8f5 100%);
+  }
+  .slide-placeholder .ph-icon { font-size: 4.5rem; opacity: 0.3; }
+  .slide-placeholder .ph-label { font-size: 0.82rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+  .slide-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.93); backdrop-filter: blur(6px);
+    padding: 0.9rem 1.5rem; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .slide-caption-text { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+  .slide-counter { font-size: 0.78rem; color: var(--text-light); }
+
+  .carousel-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px;
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 10;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: var(--shadow);
+    color: var(--blue); font-size: 1.1rem;
+  }
+  .carousel-btn:hover { background: var(--blue); color: white; }
+  .carousel-btn.prev { left: 16px; }
+  .carousel-btn.next { right: 16px; }
+
+  .carousel-dots { display: flex; gap: 8px; justify-content: center; margin-top: 1.2rem; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); border: 1.5px solid var(--border);
+    cursor: pointer; transition: background 0.2s, border-color 0.2s;
+  }
+  .dot.active { background: var(--blue); border-color: var(--blue); }
+
+  /* FAQ */
+  #faq { background: var(--white); }
+  .faq-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-question {
+    width: 100%; background: none; border: none; color: var(--text);
+    padding: 1.2rem 0; display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    font-family: 'Inter', sans-serif; font-size: 0.93rem; font-weight: 600;
+    cursor: pointer; text-align: left; transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--blue); }
+  .faq-plus {
+    width: 26px; height: 26px; min-width: 26px;
+    border: 1.5px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--text-mid);
+    transition: transform 0.3s, background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .faq-item.open .faq-plus { transform: rotate(45deg); background: var(--blue); border-color: var(--blue); color: white; }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 0.88rem; color: var(--text-mid); line-height: 1.8;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 1.3rem; }
+
+  /* CTA */
+  #cta { background: var(--blue); color: white; text-align: center; padding: 6rem 5vw; }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
+  .cta-sub { font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; opacity: 0.85; line-height: 1.7; }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--blue); padding: 0.9rem 2.2rem;
+    border: none; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem;
+    border-radius: 4px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-white:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-outline-white {
+    background: transparent; color: white; padding: 0.9rem 2.2rem;
+    border: 1.5px solid rgba(255,255,255,0.55); border-radius: 4px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  .cta-badges { margin-top: 2rem; font-size: 0.8rem; opacity: 0.6; }
+
+  /* FOOTER */
+  footer { background: #1a1f2e; color: rgba(255,255,255,0.65); padding: 3.5rem 5vw 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.7rem; }
+  .footer-logo span { color: #4a9fd4; }
+  .footer-tagline { font-size: 0.83rem; line-height: 1.7; max-width: 220px; }
+  .footer-col h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #4a9fd4; font-weight: 700; margin-bottom: 1rem; }
+  .footer-col a, .footer-col p { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.83rem; line-height: 2.1; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { display: flex; justify-content: space-between; font-size: 0.76rem; color: rgba(255,255,255,0.3); padding: 1.5rem 0; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  @media (max-width: 960px) {
+    #hero { grid-template-columns: 1fr; padding-top: 5.5rem; }
+    .hero-bg-stripe { display: none; }
+    .services-top { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2,1fr); }
+    #why-us { grid-template-columns: 1fr; gap: 3rem; }
+    .faq-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .carousel-slide { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Ferman<span>.</span>Electrical</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="tel:2408764671" class="nav-cta">📞 (240) 876-4671</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-stripe"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><div class="badge-dot"></div>Silver Spring, MD · Licensed &amp; Insured</div>
+    <h1 class="hero-headline">Electrical Services<br>You Can <em>Trust</em></h1>
+    <p class="hero-sub">Family-owned residential and commercial electrical services in Silver Spring and Montgomery County. Led by Ricardo Ferman — transparent pricing, permits handled, work done right.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4.6★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Free</div>
+        <div class="stat-label">Estimates</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency</div>
+      </div>
+    </div>
+    <div class="hero-contact-row">
+      <a href="tel:2408764671" class="hero-phone">
+        <div class="hero-phone-icon">📞</div>
+        (240) 876-4671
+      </a>
+      <span class="hero-hours">Mon–Sat · 8:30 AM – 5:30 PM</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="form-card">
+      <div class="form-success" id="formSuccess">
+        <div class="big-icon">✅</div>
+        <h3>Request Received!</h3>
+        <p>We'll be in touch within one business day with your free estimate.</p>
+      </div>
+      <div id="formContent">
+        <h2 class="form-title">Get a Free Estimate</h2>
+        <p class="form-sub">No obligation · Same-day response during business hours</p>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(240) 555-0000" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select required>
+              <option value="" disabled selected>Select a service...</option>
+              <option>Panel Upgrade / Heavy-Up</option>
+              <option>EV Charger Installation</option>
+              <option>Emergency Repair</option>
+              <option>New Construction / Remodel</option>
+              <option>Lighting Installation</option>
+              <option>Generator Installation</option>
+              <option>Smart Home / Security</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Project Description</label>
+            <textarea rows="3" placeholder="Brief description of your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Request Free Estimate →</button>
+        </form>
+        <p class="form-privacy">🔒 Your information is kept private and never shared.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-top">
+    <div>
+      <div class="section-eyebrow reveal">Our Services</div>
+      <h2 class="section-title reveal reveal-delay-1">Complete Electrical<br>Solutions</h2>
+    </div>
+    <p class="section-desc reveal reveal-delay-2">From panel upgrades to smart home installs — residential and commercial. Permits handled, pricing transparent, no surprises.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal"><span class="service-icon">⚡</span><div class="service-name">Panel Upgrade / Heavy-Up</div><p class="service-desc">Full panel replacement with permits processed and county inspector coordination included.</p></div>
+    <div class="service-card reveal reveal-delay-1"><span class="service-icon">🔌</span><div class="service-name">EV Charger Installation</div><p class="service-desc">Level 2 home charger installs for all major EV brands — done neatly and up to code.</p></div>
+    <div class="service-card reveal reveal-delay-2"><span class="service-icon">🆘</span><div class="service-name">Emergency Service</div><p class="service-desc">Urgent repairs and troubleshooting when you can't afford to wait.</p></div>
+    <div class="service-card reveal reveal-delay-1"><span class="service-icon">💡</span><div class="service-name">Lighting &amp; Fixtures</div><p class="service-desc">Recessed, track, under-cabinet, garden, chandelier, paddle fans, and attic fans.</p></div>
+    <div class="service-card reveal reveal-delay-2"><span class="service-icon">🏗️</span><div class="service-name">New Construction &amp; Remodel</div><p class="service-desc">Full electrical for new builds and renovations — residential and commercial.</p></div>
+    <div class="service-card reveal reveal-delay-3"><span class="service-icon">🏠</span><div class="service-name">Smart Home &amp; Security</div><p class="service-desc">Ring cameras, smart switches, dimmers, smoke detectors, and data/TV circuits.</p></div>
+    <div class="service-card reveal"><span class="service-icon">🔋</span><div class="service-name">Generator Installation</div><p class="service-desc">Emergency backup generators to keep your home or business powered during outages.</p></div>
+    <div class="service-card reveal reveal-delay-1"><span class="service-icon">🍳</span><div class="service-name">Dedicated Circuits</div><p class="service-desc">120V and 240V dedicated circuits for appliances, AC units, dryers, and ranges.</p></div>
+    <div class="service-card reveal reveal-delay-2"><span class="service-icon">🚿</span><div class="service-name">Bathroom &amp; Exhaust Fans</div><p class="service-desc">Installation and replacement with proper venting for safety and code compliance.</p></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us" style="padding: 5.5rem 5vw;">
+  <div class="reviews-stack reveal">
+    <div class="section-eyebrow" style="margin-bottom:1.5rem;">What Clients Say</div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Mr. Ferman is 100% reliable. He gave me an itemized task list and completed all work as scheduled and priced. He knew exactly how to fix our problem."</p>
+      <div class="review-author">— E.D., Silver Spring, MD</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Fantastic EV charging station install! Replied quickly, offered an estimate via video call, scheduled fast, and did the job on time within estimate — very neatly."</p>
+      <div class="review-author">— Shaun C., Google Local Guide</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great service. Ricardo is very understanding and gives reasonable prices. Replaced a panel for me — my electrical power is like new. 10/10."</p>
+      <div class="review-author">— Abraham S., Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Their price was more than reasonable and they were very pleasant to deal with. I highly recommend them and have them saved in my phone for next time."</p>
+      <div class="review-author">— Paula L., Google Review</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-eyebrow reveal">Why Choose Us</div>
+    <h2 class="section-title reveal reveal-delay-1">A Family Business That Takes Pride in Every Job</h2>
+    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:0;">Ricardo Ferman personally oversees each project — bringing honesty, expertise, and genuine care.</p>
+    <ul class="why-features">
+      <li class="why-feature reveal reveal-delay-1">
+        <div class="feature-check">✓</div>
+        <div><div class="feature-title">Family-Owned &amp; Operated</div><div class="feature-sub">Ricardo is directly involved in every project — no subcontracting, no surprises.</div></div>
+      </li>
+      <li class="why-feature reveal reveal-delay-2">
+        <div class="feature-check">✓</div>
+        <div><div class="feature-title">Transparent, Itemized Pricing</div><div class="feature-sub">You receive a clear cost breakdown upfront. What we quote is exactly what you pay.</div></div>
+      </li>
+      <li class="why-feature reveal reveal-delay-3">
+        <div class="feature-check">✓</div>
+        <div><div class="feature-title">Permits &amp; Inspections Handled</div><div class="feature-sub">We file permits and meet county inspectors on your behalf for panel and heavy-up work.</div></div>
+      </li>
+      <li class="why-feature reveal reveal-delay-4">
+        <div class="feature-check">✓</div>
+        <div><div class="feature-title">On Time, Every Time</div><div class="feature-sub">We show up when scheduled, complete work as agreed, and leave your space spotless.</div></div>
+      </li>
+      <li class="why-feature reveal reveal-delay-5">
+        <div class="feature-check">✓</div>
+        <div><div class="feature-title">Residential &amp; Commercial</div><div class="feature-sub">One outlet to a full commercial build-out — our team scales to your project.</div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY CAROUSEL -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div class="section-eyebrow reveal">Our Work</div>
+    <h2 class="section-title reveal reveal-delay-1">Work We're Proud Of</h2>
+    <p class="section-desc reveal reveal-delay-2">Browse completed projects. Replace these placeholders with your own job photos to showcase your work.</p>
+  </div>
+
+  <div class="carousel-wrap reveal reveal-delay-2" id="carousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">⚡</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">Panel Upgrade — Silver Spring, MD</span><span class="slide-counter" id="slideCounter">1 / 6</span></div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">🔌</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">EV Charger Installation — Residential</span><span class="slide-counter"></span></div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">💡</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">Recessed Lighting — Kitchen Remodel</span><span class="slide-counter"></span></div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">🔋</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">Emergency Generator Installation</span><span class="slide-counter"></span></div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">🏗️</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">Commercial Electrical — New Construction</span><span class="slide-counter"></span></div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder"><div class="ph-icon">🏠</div><div class="ph-label">Replace with your photo</div></div>
+        <div class="slide-caption"><span class="slide-caption-text">Smart Home — Ring &amp; Security Lighting</span><span class="slide-counter"></span></div>
+      </div>
+
+    </div>
+
+    <button class="carousel-btn prev" id="prevBtn" aria-label="Previous">&#8592;</button>
+    <button class="carousel-btn next" id="nextBtn" aria-label="Next">&#8594;</button>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div>
+      <div class="section-eyebrow reveal">FAQ</div>
+      <h2 class="section-title reveal reveal-delay-1">Common Questions</h2>
+      <p class="section-desc reveal reveal-delay-2" style="margin-top:0.5rem;">Still have questions? Call us at <a href="tel:2408764671" style="color:var(--blue);font-weight:600;">(240) 876-4671</a> and we'll be glad to help.</p>
+    </div>
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item open">
+        <button class="faq-question">Do you offer free estimates? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Yes — all estimates are completely free and come with no obligation. Call us at (240) 876-4671, email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="096f6c7b6468676c656c6a7d7b606a68657a6c7b7f606a6c7a496e64686065276a6664">[email&#160;protected]</a>, or use the form at the top of this page.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you handle permits for panel upgrades? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Yes. We process the electrical permit and coordinate with the county inspector on your behalf for all panel and heavy-up work. You don't have to deal with any paperwork.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Are you licensed and insured? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Yes. Ferman Electrical Services is a fully licensed electrical contractor carrying liability insurance for all residential and commercial work in Maryland.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What areas do you serve? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">We are based in Silver Spring, MD and serve Montgomery County and surrounding areas. Call us to confirm service availability for your location.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can you install EV chargers for any vehicle? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Yes. We install Level 2 (240V) home charging stations compatible with all major EV brands — Tesla, Rivian, Ford, Chevrolet, BMW, Hyundai, and more. We assess your panel capacity first.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you handle electrical emergencies? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Yes. We offer emergency service calls for urgent repairs and troubleshooting. Call (240) 876-4671 directly and we'll prioritize your situation.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How is pricing determined? <div class="faq-plus">+</div></button>
+        <div class="faq-answer">Ricardo provides a clear, itemized breakdown before any work begins. Clients consistently note our pricing is fair with no surprise charges — what we quote is what you pay.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title">Ready to Get Started?</h2>
+  <p class="cta-sub">Call Ricardo today for a free, no-pressure estimate. Fair prices, no surprises, and work done right the first time.</p>
+  <div class="cta-buttons">
+    <a href="tel:2408764671" class="btn-white">📞 Call (240) 876-4671</a>
+    <a href="/cdn-cgi/l/email-protection#bddbd8cfd0dcd3d8d1d8dec9cfd4dedcd1ced8cfcbd4ded8cefddad0dcd4d193ded2d0" class="btn-outline-white">✉ Email Us</a>
+  </div>
+  <div class="cta-badges">Licensed · Insured · Family Owned · Silver Spring, MD</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Ferman<span>.</span>Electrical</div>
+      <p class="footer-tagline">Family-owned electrical services for residential and commercial clients across Silver Spring and Montgomery County, MD.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Panel Upgrades</a>
+      <a href="#services">EV Chargers</a>
+      <a href="#services">Emergency Service</a>
+      <a href="#services">Lighting</a>
+      <a href="#services">Generators</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon–Sat: 8:30 AM–5:30 PM</p>
+      <p>Sunday: Closed</p>
+      <p>Emergency: Available</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:2408764671">(240) 876-4671</a>
+      <a href="/cdn-cgi/l/email-protection#5d3b382f303c333831383e292f343e3c312e382f2b343e382e1d3a303c3431733e3230"><span class="__cf_email__" data-cfemail="c4a2a1b6a9a5aaa1a8a1a7b0b6ada7a5a8b7a1b6b2ada7a1b784a3a9a5ada8eaa7aba9">[email&#160;protected]</span></a>
+      <p>12328 Middle Rd<br>Silver Spring, MD 20906</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ferman Electrical Services. All rights reserved.</span>
+    <span>Silver Spring, MD · Licensed &amp; Insured</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Form
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+
+  // Carousel
+  const track = document.getElementById('carouselTrack');
+  const slides = track.querySelectorAll('.carousel-slide');
+  const total = slides.length;
+  const dotsContainer = document.getElementById('carouselDots');
+  const counter = document.getElementById('slideCounter');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = (current + 1) + ' / ' + total;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  // Touch swipe
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
+  });
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Autoplay
+  let autoplay = setInterval(() => goTo(current + 1), 5500);
+  document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(autoplay));
+  document.get
